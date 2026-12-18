@@ -30,13 +30,9 @@ public:
     [[nodiscard]] OrderType GetOrderType() const { return orderType_; }
     [[nodiscard]] Quantity GetFillQuantity() const { return GetInitialQuantity() - GetRemainingQuantiy(); }
 
-    void Fill(Quantity quantity) {
-        if (quantity > remainingQuantity_) {
-            throw std::logic_error(std::format("Order ({}) cannot be filled for more than remaining Quantity",
-                                               GetOrderId()));
-        }
-        remainingQuantity_ -= quantity;
-    }
+    void Fill(Quantity quantity);
+
+    [[nodiscard]] bool isFilled() const;
 
 private:
     OrderType orderType_;

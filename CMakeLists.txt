@@ -18,4 +18,6 @@ add_executable(OrderBook main.cpp
         lib/structs/TradeInfo.hpp
         lib/structs/Trade.cpp
         lib/structs/Trade.hpp
+        lib/order_book/OrderBook.cpp
+        lib/order_book/OrderBook.hpp
 )
