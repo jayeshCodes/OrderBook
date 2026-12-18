@@ -30,15 +30,20 @@ private:
     std::unordered_map<OrderId, OrderEntry> orders_;
 
     bool canMatch(Side side, Price price) const;
+
     Trades MatchOrders();
-    void CancelOrder(OrderId orderId);
+
     Trades MatchOrder(OrderModify order);
-    std::size_t Size();
+
+
     OrderbookLevelInfos GetOrderInfos() const;
 
 public:
     Trades AddOrder(OrderPointer order);
 
+    void CancelOrder(OrderId orderId);
+
+    std::size_t Size();
 };
 
 

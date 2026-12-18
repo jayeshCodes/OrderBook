@@ -91,7 +91,7 @@ Trades OrderBook::AddOrder(OrderPointer order) {
 
 void OrderBook::CancelOrder(OrderId orderId) {
     if (!orders_.contains(orderId)) return;
-    const auto &[order, orderIterator] = orders_.at(orderId);
+    const auto [order, orderIterator] = orders_.at(orderId);
     orders_.erase(orderId);
 
     if (order->GetSide() == Side::Sell) {
